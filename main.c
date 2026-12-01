@@ -1,41 +1,60 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: lucas <lucas@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/20 15:01:00 by lucas             #+#    #+#             */
+/*   Updated: 2026/12/01 11:07:09 by lucas            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-int main (int ac, char *av[])
+/*
+** Starts both stacks empty and every operation counter at 0.
+*/
+void	init_info(t_info *info)
 {
+	int	i;
 
-    t_info info;
-    
-
-    
-    if (ac == 1 || !av[2])
-        return (0);
-    init_info(&info);
-    init_stack(&info.a, av);
-    if (info.a == NULL)
-    {
-        printf("Error\n");
-        return (1);
-    }
-    if (is_sorted(info.a))
-    {
-       // printf("the stack is already sorted");
-    }
-    else if (stack_size(info.a) == 2)
-    {
-        sa(&info);
-       print_stack(&info);
-    }
-    else if (stack_size(info.a) == 3)
-    {
-        sort_three(&info);
-        print_stack(&info);
-    }
-    else if (stack_size(info.a) == 5 || stack_size(info.a) == 4)
-    {
-        sort_five(&info);
-        //print_stack(info.a);
-    }
-    return (0);
+	info->a = NULL;
+	info->b = NULL;
+	info->bench = 0;
+	info->strategy = strat_adaptive;
+	info->total = 0;
+	i = 0;
+	while (i < COUNTS_ACTIONS)
+	{
+		info->counts[i] = 0;
+		i++;
+	}
 }
 
+int	main(int ac, char *av[])
+{
+	t_info	info;
+	int		i;
 
+	i = 0;
+	init_info(&info);
+	i = read_args(ac, av, &info);
+	if (i == 0)
+	{
+		write(2, "Error\n", 6);
+		return (1);
+	}
+	if (i == ac)
+		return (0);
+	if (!init_stack(&info.a, &av[i]))
+	{
+		write(2, "Error\n", 6);
+		return (1);
+	}
+	solve(&info);
+	free_stack(&info.a);
+	free_stack(&info.b);
+	return (0);
+	
+}

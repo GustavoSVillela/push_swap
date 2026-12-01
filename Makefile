@@ -3,15 +3,17 @@ CC		= cc
 CFLAGS	= -Wall -Wextra -Werror
 
 SRCS	= main.c \
-		  stack_utils.c \
-		  stack_check.c \
 		  parsing.c \
-		  sort.c \
-		  utils.c \
-		  actions.c \
+		  node_utils.c \
+		  stack_check.c \
+		  stack_info.c \
+		  operations.c \
+		  actions_a.c \
 		  actions_b.c \
-		  dual_actions.c \
-		  helper.c 	
+		  actions_both.c \
+		  sort.c \
+		  debug.c
+
 OBJS	= $(SRCS:.c=.o)
 
 all: $(NAME)

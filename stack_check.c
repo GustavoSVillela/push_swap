@@ -6,15 +6,11 @@
 /*   By: lucas <lucas@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 15:01:00 by lucas             #+#    #+#             */
-/*   Updated: 2026/11/24 15:46:31 by lucas            ###   ########.fr       */
+/*   Updated: 2026/11/27 12:00:00 by lucas            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-/* ************************************************************************** */
-/*                              STACK: CHECKS                                 */
-/* ************************************************************************** */
 
 /*
 ** Returns 1 if the stack is sorted (smallest on top), 0 otherwise.
@@ -49,45 +45,32 @@ int	has_value(t_node *a, int out)
 }
 
 /*
-** Returns the node that holds the biggest value (NULL if the stack is empty).
+** Returns how disordered the stack is, from 0 (sorted) to 1 (reversed):
+** the number of pairs out of order divided by the total number of pairs.
 */
-t_node	*find_max(t_node *a)
+double	disorder(t_node *a)
 {
-	t_node	*max;
+	double	count;
+	t_node	*tmp;
+	long	size;
+	long	pairs;
 
-	max = a;
-	while (a)
+	size = stack_size(a);
+	if (!a || size < 2)
+		return (0);
+	count = 0;
+	pairs = (size * (size - 1)) / 2;
+	while (a->next != NULL)
 	{
-		if (max->value < a->value)
-			max = a;
+		tmp = a;
+		while (tmp->next != NULL)
+		{
+			if (a->value > tmp->next->value)
+				count++;
+			tmp = tmp->next;
+		}
 		a = a->next;
 	}
-	return (max);
-}
-t_node	*find_min(t_node *a)
-{
-	t_node	*min;
-
-	min = a;
-	while (a)
-	{
-		if (min->value > a->value)
-			min = a;
-		a = a->next;
-	}
-	return (min);
-}
-int	find_index(t_node *a, t_node *min)
-{
-	int	  index;
-
-	index = 0;
-	while (a)
-	{
-		if (a == min)
-			return (index);	
-		index++;
-		a = a->next;
-	}
-	return (index);
+	count = count / pairs;
+	return (count);
 }
