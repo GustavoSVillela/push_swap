@@ -6,7 +6,7 @@
 /*   By: lucas <lucas@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 11:47:24 by lurodri2          #+#    #+#             */
-/*   Updated: 2026/12/02 11:07:35 by lucas            ###   ########.fr       */
+/*   Updated: 2026/12/02 13:14:26 by lucas            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,6 +76,7 @@ typedef struct s_info
 	int				total;
 	int				bench;
 	double			disorder;
+	int				adaptive_choice;
 	t_choices		strategy;
 }	t_info;
 

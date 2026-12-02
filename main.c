@@ -6,7 +6,7 @@
 /*   By: lucas <lucas@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 15:01:00 by lucas             #+#    #+#             */
-/*   Updated: 2026/12/02 11:10:48 by lucas            ###   ########.fr       */
+/*   Updated: 2026/12/02 13:24:22 by lucas            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ void	init_info(t_info *info)
 	info->strategy = strat_adaptive;
 	info->total = 0;
 	info->disorder = 0.0;
+	info->adaptive_choice = strat_simple;
 	i = 0;
 	while (i < COUNTS_ACTIONS)
 	{

@@ -6,25 +6,57 @@
 /*   By: lucas <lucas@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 15:01:00 by lucas             #+#    #+#             */
-/*   Updated: 2026/11/27 12:00:00 by lucas            ###   ########.fr       */
+/*   Updated: 2026/12/02 13:32:09 by lucas            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
 /*
-** Chooses the sorting strategy based on the size of stack a.
+** Chooses the sorting strategy based on the disorder value.
 */
+
+void	set_adaptive_strategy(t_info *info)
+{
+	
+	if (info->disorder < 0.2)
+	{
+		info->adaptive_choice = strat_simple;
+		sort_simple(info);
+	}
+	/*else if (info->disorder < 0.5)
+	{
+		info->adaptive_choice = strat_medium;
+		sort_medium(info);
+	}
+	else
+	{
+		info->adaptive_choice = strat_complex;
+		sort_complex(info);
+	}*/
+}
 void	solve(t_info *info)
 {
 	if (is_sorted(info->a))
 		return ;
-	if (stack_size(info->a) == 2)
+	else if (stack_size(info->a) == 2)
+	{
 		sa(info);
+		return ;
+	}		
 	else if (stack_size(info->a) == 3)
+	{
 		sort_three(info);
-	else
+		return ;
+	}
+	if (info->strategy == strat_simple)
 		sort_simple(info);
+	/*else if (info->strategy == strat_medium)
+		sort_medium(info);
+	else if (info->strategy == strat_complex)
+		sort_complex(info);
+	else if (info->strategy == strat_adaptive)
+		set_adaptive_strategy(info);*/
 }
 
 /*

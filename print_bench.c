@@ -6,7 +6,7 @@
 /*   By: lucas <lucas@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 11:14:15 by lucas             #+#    #+#             */
-/*   Updated: 2026/12/02 12:00:00 by lucas            ###   ########.fr       */
+/*   Updated: 2026/12/02 13:35:04 by lucas            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,7 @@ void	print_actions(int i, int n, int fd, t_info *info)
 void	print_bench(double disorder, int fd, t_info *info)
 {
 	int	strategy;
+	static const char	*op[] = {"/ O(n²)", "/ O(n√n)", "/ O(n log n)"};
 
 	strategy = info->strategy;
 	write(fd, "[bench] ", 8);
@@ -46,6 +47,11 @@ void	print_bench(double disorder, int fd, t_info *info)
 	write(fd, "[bench] ", 8);
 	write(fd, "strategy:  ", 11);
 	ft_putstr_fd(strategy_name(strategy), fd);
+	if (strategy == strat_adaptive)
+	{
+		write(fd, "  ", 2);
+		ft_putstr_fd(op[info->adaptive_choice], fd);
+	}
 	write(fd, "\n", 1);
 	write(fd, "[bench] ", 8);
 	write(fd, "total_ops:  ", 12);
@@ -58,3 +64,4 @@ void	print_bench(double disorder, int fd, t_info *info)
 	print_actions(5, 11, fd, info);
 	write(fd, "\n", 1);
 }
+
