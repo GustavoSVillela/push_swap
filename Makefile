@@ -4,6 +4,7 @@ CFLAGS	= -Wall -Wextra -Werror
 
 SRCS	= main.c \
 		  parsing.c \
+		  flags.c \
 		  node_utils.c \
 		  stack_check.c \
 		  stack_info.c \
@@ -12,7 +13,10 @@ SRCS	= main.c \
 		  actions_b.c \
 		  actions_both.c \
 		  sort.c \
-		  debug.c
+		  utils.c \
+		  bench_utils.c \
+		  debug.c \
+		  print_bench.c
 
 OBJS	= $(SRCS:.c=.o)
 

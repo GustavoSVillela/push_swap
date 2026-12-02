@@ -6,7 +6,7 @@
 /*   By: lucas <lucas@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 15:01:00 by lucas             #+#    #+#             */
-/*   Updated: 2026/12/01 11:07:09 by lucas            ###   ########.fr       */
+/*   Updated: 2026/12/02 11:10:48 by lucas            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ void	init_info(t_info *info)
 	info->bench = 0;
 	info->strategy = strat_adaptive;
 	info->total = 0;
+	info->disorder = 0.0;
 	i = 0;
 	while (i < COUNTS_ACTIONS)
 	{
@@ -32,12 +33,11 @@ void	init_info(t_info *info)
 	}
 }
 
-int	main(int ac, char *av[])
+int	main(int ac, char **av)
 {
 	t_info	info;
 	int		i;
 
-	i = 0;
 	init_info(&info);
 	i = read_args(ac, av, &info);
 	if (i == 0)
@@ -52,9 +52,11 @@ int	main(int ac, char *av[])
 		write(2, "Error\n", 6);
 		return (1);
 	}
+	info.disorder = disorder(info.a);
 	solve(&info);
+	if (info.bench)
+		print_bench(info.disorder, 2, &info);
 	free_stack(&info.a);
 	free_stack(&info.b);
 	return (0);
-	
 }

@@ -1,0 +1,60 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   print_bench.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: lucas <lucas@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/01 11:14:15 by lucas             #+#    #+#             */
+/*   Updated: 2026/12/02 12:00:00 by lucas            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+
+void	print_action(int action, int fd)
+{
+	ft_putstr_fd(action_name(action), fd);
+}
+
+void	print_disorder(double disorder, int fd)
+{
+	put_percent(fd, disorder);
+	write(fd, "\n", 1);
+}
+
+void	print_actions(int i, int n, int fd, t_info *info)
+{
+	while (i < n)
+	{
+		print_action(i, fd);
+		write(fd, ":  ", 3);
+		ft_putnbr_fd(info->counts[i], fd);
+		write(fd, "  ", 2);
+		i++;
+	}
+}
+
+void	print_bench(double disorder, int fd, t_info *info)
+{
+	int	strategy;
+
+	strategy = info->strategy;
+	write(fd, "[bench] ", 8);
+	write(fd, "disorder:  ", 11);
+	print_disorder(disorder, fd);
+	write(fd, "[bench] ", 8);
+	write(fd, "strategy:  ", 11);
+	ft_putstr_fd(strategy_name(strategy), fd);
+	write(fd, "\n", 1);
+	write(fd, "[bench] ", 8);
+	write(fd, "total_ops:  ", 12);
+	ft_putnbr_fd(count_total(info), fd);
+	write(fd, "\n", 1);
+	write(fd, "[bench] ", 8);
+	print_actions(0, 5, fd, info);
+	write(fd, "\n", 1);
+	write(fd, "[bench] ", 8);
+	print_actions(5, 11, fd, info);
+	write(fd, "\n", 1);
+}
