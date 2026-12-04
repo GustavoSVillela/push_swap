@@ -6,7 +6,7 @@
 /*   By: lucas <lucas@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 11:53:09 by lurodri2          #+#    #+#             */
-/*   Updated: 2026/11/27 12:00:00 by lucas            ###   ########.fr       */
+/*   Updated: 2026/12/04 14:14:19 by lucas            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ t_node	*new_node(int value)
 		return (NULL);
 	ptr->value = value;
 	ptr->next = NULL;
+	ptr->rank = 0;
 	return (ptr);
 }
 

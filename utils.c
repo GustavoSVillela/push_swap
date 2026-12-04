@@ -6,7 +6,7 @@
 /*   By: lucas <lucas@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 12:00:00 by lucas             #+#    #+#             */
-/*   Updated: 2026/12/02 12:00:00 by lucas            ###   ########.fr       */
+/*   Updated: 2026/12/04 14:13:41 by lucas            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,4 +57,37 @@ int	ft_strcmp(char *s1, char *s2)
 		i++;
 	}
 	return (s1[i] - s2[i]);
+}
+
+void     ft_bzero(void *s, size_t n)
+{
+	size_t i;
+	unsigned char *ptr;
+
+	ptr = (unsigned char *)s;
+	i = 0;
+	while (i < n)
+	{
+		ptr[i] = 0;
+		i++;
+	}
+}
+
+int	 ft_is_digit(int c)
+{
+	if (c >= '0' && c <= '9')
+		return (1);
+	return (0);
+}
+
+int     ft_sqrt(int nb)
+{
+        int     i;
+
+        if (nb <= 0)
+                return (0);
+        i = 1;
+        while ((long)(i + 1) * (i + 1) <= nb)
+                i++;
+        return (i);
 }

@@ -13,6 +13,8 @@ SRCS	= main.c \
 		  actions_b.c \
 		  actions_both.c \
 		  sort.c \
+		  sort_medium.c \
+		  medium_utils.c \
 		  utils.c \
 		  bench_utils.c \
 		  debug.c \

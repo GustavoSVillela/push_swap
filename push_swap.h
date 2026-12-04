@@ -6,7 +6,7 @@
 /*   By: lucas <lucas@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 11:47:24 by lurodri2          #+#    #+#             */
-/*   Updated: 2026/12/02 13:14:26 by lucas            ###   ########.fr       */
+/*   Updated: 2026/12/04 14:21:51 by lucas            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,7 @@ typedef enum e_choices
 typedef struct s_node
 {
 	int				value;
+	int				rank;
 	struct s_node	*next;
 }	t_node;
 
@@ -162,6 +163,8 @@ void		rrr(t_info *info);
 void		solve(t_info *info);
 void		sort_three(t_info *info);
 void		sort_simple(t_info *info);
+void		sort_medium(t_info *info);
+void 		assign_rank(t_info *info);
 
 /* ************************************************************************** */
 /*                     utils.c - GENERIC HELPERS                              */
@@ -170,6 +173,8 @@ void		sort_simple(t_info *info);
 void		ft_putstr_fd(const char *s, int fd);
 void		ft_putnbr_fd(int n, int fd);
 int			ft_strcmp(char *s1, char *s2);
+int    		ft_sqrt(int n);
+void    	ft_bzero(void *s, size_t n);
 
 /* ************************************************************************** */
 /*                     bench_utils.c - BENCH HELPERS                          */
