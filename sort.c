@@ -6,7 +6,7 @@
 /*   By: lucas <lucas@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 15:01:00 by lucas             #+#    #+#             */
-/*   Updated: 2026/12/04 15:43:34 by lucas            ###   ########.fr       */
+/*   Updated: 2026/12/04 16:07:52 by lucas            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,16 +40,6 @@ void	solve(t_info *info)
 {
 	if (is_sorted(info->a))
 		return ;
-	else if (stack_size(info->a) == 2)
-	{
-		sa(info);
-		return ;
-	}		
-	else if (stack_size(info->a) == 3)
-	{
-		sort_three(info);
-		return ;
-	}
 	if (info->strategy == strat_simple)
 		sort_simple(info);
 	else if (info->strategy == strat_medium)
@@ -89,7 +79,12 @@ void	sort_simple(t_info *info)
 {
 	t_node	*min;
 	int		index;
-
+	
+	if (stack_size(info->a) == 2)
+	{
+		sa(info);
+		return ;
+	}		
 	index = 0;
 	while (stack_size(info->a) > 3)
 	{
